@@ -80,6 +80,9 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero h1, .detail-page h1 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
 .hero h1 span { color: var(--accent); }
 .hero-intro { color: var(--muted); max-width: 610px; margin-top: 17px; line-height: 1.65; font-size: 16px; }
+.hero-experience-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--link); font-size: 14px; font-weight: 600; }
+.hero-experience-link:hover { text-decoration: underline; }
+.hero-experience-link svg { flex: none; }
 .hero-actions { gap: 10px; flex-wrap: wrap; }
 .hero-copy .hero-actions { margin-top: 24px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; padding: 0 17px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; font-weight: 600; transition: background .18s, border-color .18s; }
@@ -149,7 +152,7 @@ h3 { font-size: 20px; font-weight: 600; letter-spacing: -.03em; line-height: 1.3
 .timeline-content h2 { font-size: 20px; }
 .specialty-card .tags { margin-top: 16px; }
 .timeline { margin-left: 6px; max-width: 850px; }
-.timeline-item { position: relative; display: flex; gap: 19px; padding-bottom: 27px; }
+.timeline-item { position: relative; display: flex; gap: 19px; padding-bottom: 27px; scroll-margin-top: 90px; }
 .timeline-item:last-child { padding-bottom: 0; }
 .timeline-item:not(:last-child)::before { content: ""; position: absolute; left: 5px; top: 12px; bottom: 0; width: 1px; background: var(--line-hover); }
 .timeline-dot { width: 11px; height: 11px; margin-top: 6px; border: 2px solid var(--accent-hover); border-radius: 50%; flex: none; }

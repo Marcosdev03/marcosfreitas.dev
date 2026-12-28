@@ -10,7 +10,7 @@ export function ExperienceSection({ heading = true }: { heading?: boolean }) {
     <section id="experiencia" className="section shell" aria-labelledby={heading ? "experience-title" : undefined} aria-label={heading ? undefined : "Experiência profissional"}>
       {heading && <div className="section-heading"><div><p className="section-index">{content.experience.index}</p><h2 id="experience-title">{content.experience.title}</h2></div></div>}
       <div className="timeline">
-        {experiences.map((item) => <article className="timeline-item" key={item.title}>
+        {experiences.map((item) => <article className="timeline-item" id={item.id} key={item.id}>
           <span className="timeline-dot" aria-hidden="true" />
           <div className="timeline-content">
             <p className="mono">{item.period}</p><Title>{item.title}</Title><p className="timeline-context">{item.context}</p>

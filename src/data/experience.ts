@@ -1,4 +1,5 @@
 export type Experience = {
+  id: string;
   title: string;
   context: string;
   period: string;
@@ -7,6 +8,7 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    id: "suporte-teknisa",
     title: "Analista de Suporte Técnico",
     context: "Teknisa · Sistemas ERP · CLT",
     period: "Set 2025 — Nov 2026",
@@ -17,6 +19,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "qa-compass-uol",
     title: "Estagiário de QA",
     context: "Compass UOL",
     period: "Mar 2025 — Ago 2025",
