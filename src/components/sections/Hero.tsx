@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Download, Github, ArrowRight, Headset, ArrowUpRight } from "lucide-react";
+import { Download, Github, ArrowRight } from "lucide-react";
 import { Monogram } from "../layout/Brand";
 import { profile } from "@/data/profile";
 import { content } from "@/data/content";
@@ -10,13 +10,8 @@ export function Hero() {
       <div className="shell hero-inner">
         <div className="hero-copy">
           <p className="status-pill"><span className="status-dot" />{profile.status}</p>
-          <h1 id="hero-title">{profile.headlineLead}<br /><span>{profile.headlineAccent}</span></h1>
+          <h1 id="hero-title">{profile.headlineLead}<br />&amp; <span>{profile.headlineAccent}</span></h1>
           <p className="hero-intro">{profile.introduction}</p>
-          <Link className="hero-experience-link" href="/experiencia#suporte-teknisa">
-            <Headset size={18} strokeWidth={1.5} aria-hidden="true" />
-            Analista de Suporte Técnico · Teknisa
-            <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
-          </Link>
           <div className="hero-actions">
             <Link className="button primary" href="/projetos">{content.hero.projects} <ArrowRight size={18} strokeWidth={1.5} /></Link>
             <a className="button secondary" href={profile.cvUrl} download><Download size={17} strokeWidth={1.5} /> {content.hero.cv}</a>

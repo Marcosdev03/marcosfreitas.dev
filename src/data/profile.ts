@@ -8,7 +8,7 @@ export const profile = {
   cvUrl: "/curriculo/marcos-freitas-cv.pdf",
   version: "1.0.0",
   status: "Disponível para oportunidades · AWS Certified",
-  headlineLead: "Desenvolvedor Backend",
-  headlineAccent: "Python.",
-  introduction: "Desenvolvo APIs e aplicações web com Python e Django. Minha experiência em QA e a certificação AWS Cloud Practitioner complementam minha atuação com testes, SQL e infraestrutura.",
+  headlineLead: "Engenharia de Software",
+  headlineAccent: "Backend Python.",
+  introduction: "Desenvolvo APIs e aplicações web com Python e Django, com experiência prática em suporte técnico a sistemas ERP, QA (testes automatizados), SQL e infraestrutura AWS.",
 } as const;

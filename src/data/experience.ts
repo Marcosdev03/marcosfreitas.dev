@@ -14,7 +14,7 @@ export const experiences: Experience[] = [
     period: "Set 2025 — Nov 2026",
     points: [
       "Atendimento e suporte técnico especializado a clientes de sistemas ERP.",
-      "Diagnóstico de problemas e acompanhamento de chamados até a solução.",
+      "Diagnóstico de problemas em sistemas ERP com análise de logs e consultas SQL, acompanhando chamados até a solução.",
       "Documentação técnica e colaboração com equipes de desenvolvimento.",
     ],
   },
