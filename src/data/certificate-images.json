@@ -1,0 +1,82 @@
+{
+  "robot-express": {
+    "width": 1200,
+    "height": 893
+  },
+  "python-iniciantes": {
+    "width": 1200,
+    "height": 893
+  },
+  "inicio-qa": {
+    "width": 1200,
+    "height": 893
+  },
+  "pytest": {
+    "width": 1200,
+    "height": 893
+  },
+  "python-projetos": {
+    "width": 1200,
+    "height": 893
+  },
+  "scrum-kanban": {
+    "width": 1200,
+    "height": 893
+  },
+  "mapas-mentais": {
+    "width": 1200,
+    "height": 893
+  },
+  "postman": {
+    "width": 1200,
+    "height": 893
+  },
+  "historias-usuarios": {
+    "width": 1200,
+    "height": 893
+  },
+  "preparatorio-ctfl": {
+    "width": 1200,
+    "height": 893
+  },
+  "aws-preparatorio-clf": {
+    "width": 1200,
+    "height": 893
+  },
+  "aws-cloud-essentials": {
+    "width": 1200,
+    "height": 927
+  },
+  "amazon-q-business": {
+    "width": 484,
+    "height": 374
+  },
+  "amazon-q-developer": {
+    "width": 484,
+    "height": 374
+  },
+  "aws-cloud-economics": {
+    "width": 1200,
+    "height": 927
+  },
+  "amazon-bedrock": {
+    "width": 1200,
+    "height": 927
+  },
+  "aws-sales": {
+    "width": 1200,
+    "height": 927
+  },
+  "aws-technical": {
+    "width": 1200,
+    "height": 927
+  },
+  "aws-cloud-practitioner": {
+    "width": 1200,
+    "height": 927
+  },
+  "aws-ai-software-quality": {
+    "width": 1200,
+    "height": 677
+  }
+}

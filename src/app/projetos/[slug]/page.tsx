@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { projects } from "@/data/projects";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) return {};
+  return {
+    title: project.title, description: project.summary,
+    alternates: { canonical: `/projetos/${slug}` },
+    openGraph: { title: project.title, description: project.summary, url: `/projetos/${slug}` },
+  };
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) notFound();
+  return (
+    <main id="conteudo" className="shell detail-page">
+      <Link className="back-link" href="/projetos"><ArrowLeft size={16} strokeWidth={1.5} /> Todos os projetos</Link>
+      <p className="section-index">PROJETO / {project.status.toUpperCase()}</p>
+      <h1>{project.title}</h1>
+      <p className="detail-intro">{project.summary}</p>
+      <div className="detail-cover"><Image src={project.cover} alt={`Capa de ${project.title}`} width={project.imageWidth} height={project.imageHeight} priority /></div>
+      <p className="cover-caption mono">Ilustração conceitual da interface</p>
+      <div className="detail-grid">
+        <section><h2>Problema</h2><p>{project.problem}</p><h2>Entregas</h2><p>{project.context}</p>
+          <ul>{project.highlights.map((point) => <li key={point}>{point}</li>)}</ul>
+        </section>
+        <aside className="specialty-card"><h3>Tecnologias</h3>
+          <div className="tags">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
+          <div className="project-links">
+            {project.repository && <a href={project.repository} target="_blank" rel="noreferrer"><Github size={16} strokeWidth={1.5} /> Repositório</a>}
+            {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Demo ao vivo <ArrowUpRight size={16} strokeWidth={1.5} /></a>}
+          </div>
+        </aside>
+      </div>
+      {project.banner && (
+        <details className="original-banner">
+          <summary>Ver apresentação original</summary>
+          <Image src={project.banner} alt={`Apresentação original de ${project.title}`} width={1100} height={733} />
+        </details>
+      )}
+    </main>
+  );
+}

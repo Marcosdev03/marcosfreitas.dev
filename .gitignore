@@ -1,1 +1,9 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+*.log
 .dev.env
+.pnpm-store/
+.env*
+!.env.example

@@ -1,0 +1,110 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const Module = require("node:module");
+const ts = require("typescript");
+
+const root = path.resolve(__dirname, "..");
+
+function loadData(name) {
+  const filename = path.join(root, "src", "data", name + ".ts");
+  const source = fs.readFileSync(filename, "utf8");
+  const output = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+    fileName: filename,
+  }).outputText;
+  const loaded = new Module(filename, module);
+  loaded.filename = filename;
+  loaded.paths = module.paths;
+  loaded._compile(output, filename);
+  return loaded.exports;
+}
+
+function assertPublicAsset(asset) {
+  assert.equal(typeof asset, "string");
+  assert.ok(asset.startsWith("/"), "O caminho do asset deve começar em /");
+  assert.ok(fs.existsSync(path.join(root, "public", asset.slice(1))), "Asset ausente: " + asset);
+}
+
+test("páginas principais estão disponíveis", () => {
+  for (const route of ["projetos", "experiencia", "stack", "contato", "certificados"]) {
+    const page = path.join(root, "src", "app", route, "page.tsx");
+    assert.ok(fs.existsSync(page), "Página ausente: /" + route);
+  }
+  assert.ok(fs.existsSync(path.join(root, "src", "app", "projetos", "[slug]", "page.tsx")));
+  assert.ok(fs.existsSync(path.join(root, "src", "app", "certificados", "[slug]", "page.tsx")));
+});
+
+test("navegação principal aponta para páginas existentes", () => {
+  const { navigation } = loadData("content");
+  assert.ok(Array.isArray(navigation) && navigation.length > 0);
+  for (const item of navigation) {
+    assert.match(item.href, /^\/[a-z-]+$/);
+    assert.ok(item.label, "Item de navegação sem nome");
+    assert.ok(fs.existsSync(path.join(root, "src", "app", item.href.slice(1), "page.tsx")), "Destino ausente: " + item.href);
+  }
+});
+
+test("projetos têm slugs únicos, conteúdo e capas existentes", () => {
+  const { projects } = loadData("projects");
+  assert.ok(Array.isArray(projects) && projects.length > 0);
+  const slugs = new Set();
+  for (const project of projects) {
+    assert.match(project.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(!slugs.has(project.slug), "Slug duplicado: " + project.slug);
+    slugs.add(project.slug);
+    assert.ok(project.title && project.summary && project.context && project.problem);
+    assert.ok(Array.isArray(project.stack) && project.stack.length > 0);
+    assertPublicAsset(project.cover);
+    if (project.banner) assertPublicAsset(project.banner);
+  }
+});
+
+test("estados dos projetos correspondem aos filtros disponíveis", () => {
+  const { projects } = loadData("projects");
+  const supported = new Set(["Publicado", "Em desenvolvimento"]);
+  for (const project of projects) assert.ok(supported.has(project.status), "Estado desconhecido: " + project.status);
+});
+
+test("favicon e monograma usam a mesma geometria", () => {
+  const { monogramPath } = loadData("brand");
+  const icon = fs.readFileSync(path.join(root, "src", "app", "icon.svg"), "utf8");
+  assert.ok(icon.includes(`d="${monogramPath}"`));
+});
+
+function assertDate(value) {
+  assert.match(value, /^\d{4}-\d{2}-\d{2}$/);
+  const date = new Date(value + "T00:00:00Z");
+  assert.ok(!Number.isNaN(date.getTime()), "Data inválida: " + value);
+  assert.equal(date.toISOString().slice(0, 10), value);
+}
+
+test("certificações e cursos têm dados completos e comprovantes locais disponíveis", () => {
+  const { certifications } = loadData("certifications");
+  assert.ok(Array.isArray(certifications) && certifications.length > 0);
+  const titles = new Set();
+  const slugs = new Set();
+  const images = new Set();
+  for (const credential of certifications) {
+    assert.ok(credential.title, "Credencial sem título");
+    assert.ok(!titles.has(credential.title), "Credencial duplicada: " + credential.title);
+    titles.add(credential.title);
+    assert.match(credential.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(!slugs.has(credential.slug), "Slug duplicado: " + credential.slug);
+    slugs.add(credential.slug);
+    assert.ok(credential.issuer, "Credencial sem emissor: " + credential.title);
+    assert.ok(["professional", "course", "training"].includes(credential.kind));
+    assert.ok(["cloud", "qa", "backend", "product"].includes(credential.category));
+    assertDate(credential.issued);
+    if (credential.expires) {
+      assertDate(credential.expires);
+      assert.ok(credential.expires >= credential.issued, "Validade anterior à emissão");
+    }
+    if (credential.hours !== undefined) assert.ok(credential.hours > 0);
+    assertPublicAsset(credential.image);
+    assert.ok(!images.has(credential.image), "Comprovante duplicado: " + credential.image);
+    images.add(credential.image);
+  }
+  assert.ok(certifications.some((item) => item.kind === "professional"), "Certificação profissional ausente");
+});
