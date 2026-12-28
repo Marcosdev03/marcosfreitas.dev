@@ -38,6 +38,9 @@ export default async function ProjectPage({ params }: Props) {
       <div className="detail-grid">
         <section><h2>Problema</h2><p>{project.problem}</p><h2>Entregas</h2><p>{project.description}</p>
           <ul>{project.highlights.map((point) => <li key={point}>{point}</li>)}</ul>
+          <h2>Decisão técnica</h2><p>{project.technicalDecision}</p>
+          <h2>Testes</h2><p>{project.testing.summary}</p>
+          {project.testing.sourceUrl && <a className="inline-link" href={project.testing.sourceUrl} target="_blank" rel="noreferrer">Ver testes no repositório <ArrowUpRight size={15} strokeWidth={1.5} /></a>}
         </section>
         <aside className="specialty-card"><h3>Tecnologias</h3>
           <div className="tags">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>

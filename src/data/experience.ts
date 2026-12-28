@@ -22,6 +22,7 @@ export const experiences: Experience[] = [
     period: "Mar 2025 — Ago 2025",
     points: [
       "Execução de testes manuais, exploratórios e automatizados em projetos de software.",
+      "Realização de cerca de 20 casos de teste por dia.",
       "Validação de APIs e fluxos de aplicação, com registro dos resultados e defeitos.",
       "Documentação de testes e acompanhamento de tickets com Jira e Confluence.",
     ],

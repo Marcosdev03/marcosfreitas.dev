@@ -56,6 +56,8 @@ test("projetos têm slugs únicos, conteúdo e capas existentes", () => {
     slugs.add(project.slug);
     assert.ok(project.title && project.tagline && project.description && project.problem && project.repoUrl);
     assert.ok(Array.isArray(project.stack) && project.stack.length > 0);
+    assert.ok(project.technicalDecision && project.testing?.label && project.testing?.summary);
+    assert.ok(["Parcial", "Pendente", "Não informado"].includes(project.testing.status));
     assertPublicAsset(project.cover);
     if (project.banner) assertPublicAsset(project.banner);
   }

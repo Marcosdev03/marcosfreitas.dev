@@ -37,3 +37,5 @@ docker compose up --build
 ```
 
 O serviço fica disponível em http://localhost:8080.
+
+Veja [a arquitetura de publicação](docs/arquitetura.md) para conhecer o ambiente atual e uma opção futura na AWS.

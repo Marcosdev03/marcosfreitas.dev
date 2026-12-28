@@ -17,6 +17,7 @@ export function ProjectCard({ project, index, standalone = false }: { project: P
           {project.status === "Em desenvolvimento" && <span className="small-badge"><span className="status-dot" />Em desenvolvimento</span>}
         </div>
         <p>{project.tagline}</p>
+        <p className="project-test-note">Testes · {project.testing.label}</p>
         <div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
         <div className="project-links">
           <Link href={`/projetos/${project.slug}`} aria-label={`Estudo do projeto ${project.title}`}>Detalhes <ArrowRight size={15} strokeWidth={1.5} /></Link>

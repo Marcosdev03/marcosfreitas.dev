@@ -10,7 +10,7 @@ export function Hero() {
       <div className="shell hero-inner">
         <div className="hero-copy">
           <p className="status-pill"><span className="status-dot" />{profile.status}</p>
-          <h1 id="hero-title">{profile.headlineLead}<br />{profile.headlineEnd} <span>{profile.headlineAccent}</span></h1>
+          <h1 id="hero-title">{profile.headlineLead}<br /><span>{profile.headlineAccent}</span></h1>
           <p className="hero-intro">{profile.introduction}</p>
           <div className="hero-actions">
             <Link className="button primary" href="/projetos">{content.hero.projects} <ArrowRight size={18} strokeWidth={1.5} /></Link>
