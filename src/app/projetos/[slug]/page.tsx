@@ -45,8 +45,8 @@ export default async function ProjectPage({ params }: Props) {
         <aside className="specialty-card"><h3>Tecnologias</h3>
           <div className="tags">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
           <div className="project-links">
-            <a href={project.repoUrl} target="_blank" rel="noreferrer"><Github size={16} strokeWidth={1.5} /> Repositório</a>
-            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Demo ao vivo <ArrowUpRight size={16} strokeWidth={1.5} /></a>}
+            <a href={project.repoUrl} target="_blank" rel="noreferrer" aria-label={`Repositório de ${project.title} (abre em nova aba)`}><Github size={16} strokeWidth={1.5} aria-hidden="true" /> Repositório</a>
+            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Demo ao vivo de ${project.title} (abre em nova aba)`}>Demo ao vivo <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" /></a>}
           </div>
         </aside>
       </div>

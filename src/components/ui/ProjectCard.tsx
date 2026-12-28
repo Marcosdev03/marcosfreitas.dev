@@ -21,8 +21,8 @@ export function ProjectCard({ project, index, standalone = false }: { project: P
         <div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
         <div className="project-links">
           <Link href={`/projetos/${project.slug}`} aria-label={`Estudo do projeto ${project.title}`}>Detalhes <ArrowRight size={15} strokeWidth={1.5} /></Link>
-          <a href={project.repoUrl} target="_blank" rel="noreferrer"><Github size={15} strokeWidth={1.5} /> Repositório</a>
-          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Demo ao vivo <ArrowUpRight size={15} strokeWidth={1.5} /></a>}
+          <a href={project.repoUrl} target="_blank" rel="noreferrer" aria-label={`Repositório de ${project.title} (abre em nova aba)`}><Github size={15} strokeWidth={1.5} aria-hidden="true" /> Repositório</a>
+          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Demo ao vivo de ${project.title} (abre em nova aba)`}>Demo ao vivo <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" /></a>}
         </div>
       </div>
     </SpotlightCard>

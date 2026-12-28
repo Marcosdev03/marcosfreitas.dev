@@ -131,3 +131,52 @@ test("certificações e cursos têm dados completos e comprovantes locais dispon
   }
   assert.ok(certifications.some((item) => item.kind === "professional"), "Certificação profissional ausente");
 });
+
+function loadClipboard() {
+  const filename = path.join(root, "src", "lib", "clipboard.ts");
+  const source = fs.readFileSync(filename, "utf8");
+  const output = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
+  }).outputText;
+  const loaded = new Module(filename, module);
+  loaded.filename = filename;
+  loaded._compile(output, filename);
+  return loaded.exports.copyText;
+}
+
+function clipboardDocument(copyResult = true) {
+  const calls = [];
+  const field = {
+    style: {}, setAttribute() {},
+    select() { calls.push("select"); },
+    remove() { calls.push("remove"); },
+  };
+  const document = {
+    activeElement: { focus() { calls.push("focus"); } },
+    createElement() { return field; },
+    body: { appendChild() { calls.push("append"); } },
+    execCommand(command) { calls.push(command); return copyResult; },
+  };
+  return { document, field, calls };
+}
+
+test("cópia usa a API de clipboard quando disponível", async () => {
+  const values = [];
+  const { document, calls } = clipboardDocument();
+  await loadClipboard()("teste@example.com", { document, clipboard: { async writeText(value) { values.push(value); } } });
+  assert.deepEqual(values, ["teste@example.com"]);
+  assert.deepEqual(calls, []);
+});
+
+test("cópia usa alternativa e restaura o foco quando a API falha", async () => {
+  const { document, field, calls } = clipboardDocument();
+  await loadClipboard()("teste@example.com", { document, clipboard: { async writeText() { throw new Error("indisponível"); } } });
+  assert.equal(field.value, "teste@example.com");
+  assert.deepEqual(calls, ["append", "select", "copy", "remove", "focus"]);
+});
+
+test("cópia informa falha e limpa o campo temporário", async () => {
+  const { document, calls } = clipboardDocument(false);
+  await assert.rejects(loadClipboard()("teste@example.com", { document }));
+  assert.deepEqual(calls, ["append", "select", "copy", "remove", "focus"]);
+});

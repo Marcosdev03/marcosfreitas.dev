@@ -2,6 +2,7 @@
 
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { copyText } from "@/lib/clipboard";
 
 export function CopyEmailButton({ email }: { email: string }) {
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
@@ -10,8 +11,7 @@ export function CopyEmailButton({ email }: { email: string }) {
   async function copy() {
     if (timer.current) clearTimeout(timer.current);
     try {
-      if (!navigator.clipboard) throw new Error("Clipboard indisponível");
-      await navigator.clipboard.writeText(email);
+      await copyText(email);
       setState("copied");
       timer.current = setTimeout(() => setState("idle"), 3500);
     } catch {
