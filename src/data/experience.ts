@@ -8,7 +8,7 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     title: "Analista de Suporte Técnico",
-    context: "Teknisa · CLT",
+    context: "Teknisa · Sistemas ERP · CLT",
     period: "Set 2025 — Nov 2026",
     points: [
       "Atendimento e suporte técnico especializado a clientes de sistemas ERP.",
@@ -32,3 +32,8 @@ export const education = [
   { title: "Engenharia de Software", context: "Unicesumar", period: "2024 — 2028 (previsão)" },
   { title: "Análise e Desenvolvimento de Sistemas", context: "Unicesumar", period: "Conclusão prevista em mar 2027" },
 ];
+
+export const featuredCertification = {
+  label: "AWS Certified Cloud Practitioner (CLF-C02)",
+  credentialSlug: "aws-cloud-practitioner",
+} as const;

@@ -1,8 +1,8 @@
 # Marcos Freitas Dev
 
-Portfólio profissional em português, desenvolvido com Next.js App Router, TypeScript, Tailwind CSS, Lucide e Framer Motion.
+Portfólio multipágina em Next.js App Router, TypeScript e Tailwind CSS 4.
 
-## Executar localmente
+## Executar
 
 Use Node.js 20.9 ou superior.
 
@@ -11,35 +11,24 @@ npm ci
 npm run dev
 ```
 
-Abra http://localhost:3000.
+Abra http://localhost:3000. Para validar a versão de produção, execute `npm test`, `npm run typecheck` e `npm run build`. Depois, `npm start` inicia o servidor compilado.
 
-## Validação e produção
+## Organização
 
-```bash
-npm test
-npm run typecheck
-npm run build
-npm start
-```
+- `src/app/` contém rotas, metadados e estilos globais.
+- `src/components/layout/` contém marca, cabeçalho, rodapé e composição das páginas.
+- `src/components/sections/` reúne as seções renderizadas no servidor.
+- `src/components/ui/` reúne componentes reutilizáveis, incluindo `ThemeToggle`, `CopyEmailButton` e `SpotlightCard`.
+- `src/data/` reúne os dados tipados de perfil, projetos, experiência, stack e certificados.
+- `public/` contém imagens, comprovantes e o currículo fornecido.
 
-Os testes automatizados verificam a presença das páginas, os destinos da navegação, os dados dos projetos e a consistência dos certificados e seus arquivos locais. A compilação verifica também a integração das páginas com o Next.js.
+As páginas e seções são Server Components. Os três componentes interativos declaram `use client`. O provedor de tema da biblioteca `next-themes` preserva a preferência e aplica o tema antes da hidratação.
 
-## Páginas
+O Spotlight atualiza `--mouse-x` e `--mouse-y` diretamente no elemento durante o movimento do mouse. O gradiente e a borda são desenhados em CSS. O efeito aparece em dispositivos com hover e ponteiro preciso. A preferência por movimento reduzido desativa o efeito e as transições.
 
-- `/` apresenta o perfil e os destaques.
-- `/projetos` reúne os projetos e `/projetos/[slug]` apresenta cada projeto.
-- `/experiencia` reúne a trajetória profissional e a formação.
-- `/stack` apresenta as áreas de atuação e tecnologias.
-- `/certificados` organiza cursos e credenciais. `/certificados/[slug]` mostra o comprovante.
-- `/contato` reúne os canais profissionais.
+Os filtros de projetos usam URLs em `/projetos?estado=publicados` e `/projetos?estado=em-desenvolvimento`. Os projetos destacados na página inicial são definidos por `featured` em `src/data/projects.ts`. O Barber Hub permanece acessível na listagem e na página de detalhes.
 
-## Atualizar conteúdo
-
-Os dados estão em `src/data/`. O arquivo `profile.ts` reúne os dados pessoais e contatos. `projects.ts` contém projetos, links e tecnologias. `experience.ts` contém a trajetória e a formação. `certifications.ts` organiza credenciais por categoria e tipo. Os comprovantes ficam em `public/certificates/` e suas dimensões em `certificate-images.json`.
-
-A certificação profissional AWS é apresentada separadamente dos cursos e treinamentos. O preparatório CTFL está identificado como curso. As duas imagens do curso de Amazon Bedrock representam um único comprovante na biblioteca.
-
-O tema inicial é escuro. A preferência de tema é preservada no navegador. Os estilos e tokens visuais estão em `src/app/globals.css`.
+O PDF em `public/curriculo/` é o arquivo fornecido. Revise os dados de contato antes de publicar, pois esse arquivo fica disponível para download público.
 
 ## Docker
 

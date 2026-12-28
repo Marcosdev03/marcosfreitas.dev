@@ -54,11 +54,32 @@ test("projetos têm slugs únicos, conteúdo e capas existentes", () => {
     assert.match(project.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     assert.ok(!slugs.has(project.slug), "Slug duplicado: " + project.slug);
     slugs.add(project.slug);
-    assert.ok(project.title && project.summary && project.context && project.problem);
+    assert.ok(project.title && project.tagline && project.description && project.problem && project.repoUrl);
     assert.ok(Array.isArray(project.stack) && project.stack.length > 0);
     assertPublicAsset(project.cover);
     if (project.banner) assertPublicAsset(project.banner);
   }
+});
+
+test("stack está agrupada por domínio e currículo está disponível", () => {
+  const { stack } = loadData("stack");
+  assert.deepEqual(stack.map((item) => item.id), ["backend", "quality", "cloud"]);
+  for (const item of stack) assert.ok(item.items.length > 0);
+  const { profile } = loadData("profile");
+  assertPublicAsset(profile.cvUrl);
+});
+
+test("apenas os três componentes interativos declaram use client", () => {
+  const found = [];
+  function walk(directory) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const filename = path.join(directory, entry.name);
+      if (entry.isDirectory()) walk(filename);
+      else if (filename.endsWith(".tsx") && /^["']use client["'];/.test(fs.readFileSync(filename, "utf8"))) found.push(path.basename(filename));
+    }
+  }
+  walk(path.join(root, "src"));
+  assert.deepEqual(found.sort(), ["CopyEmailButton.tsx", "SpotlightCard.tsx", "ThemeToggle.tsx"]);
 });
 
 test("estados dos projetos correspondem aos filtros disponíveis", () => {

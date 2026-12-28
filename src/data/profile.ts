@@ -5,31 +5,11 @@ export const profile = {
   email: "sdfreitas7@gmail.com",
   github: "https://github.com/Marcosdev03",
   linkedin: "https://www.linkedin.com/in/marcos-freitas-dev/",
+  cvUrl: "/curriculo/marcos-freitas-cv.pdf",
   version: "1.0.0",
-  status: "Portfólio profissional",
+  status: "Disponível para oportunidades · AWS Certified",
   headlineLead: "Engenharia de Software,",
   headlineEnd: "Backend &",
-  headlineAccent: "Cloud.",
-  introduction: "Sou Marcos Freitas, desenvolvedor backend com Python e Django, com experiência em suporte ERP e QA na Compass UOL. Sou AWS Certified Cloud Practitioner.",
+  headlineAccent: "Qualidade.",
+  introduction: "Desenvolvo aplicações web escaláveis em Python e Django, com foco em testes automatizados (QA), bancos de dados SQL, Linux e Cloud AWS.",
 } as const;
-
-export const specialties = [
-  {
-    title: "Backend & Desenvolvimento",
-    description: "Aplicações web, regras de negócio e integração entre serviços.",
-    items: ["Python", "Django", "APIs REST", "SQL", "PostgreSQL"],
-    icon: "backend",
-  },
-  {
-    title: "Qualidade & Automação",
-    description: "Validação de fluxos e práticas de testes ao longo do desenvolvimento.",
-    items: ["QA", "Testes automatizados", "Critérios de aceitação"],
-    icon: "quality",
-  },
-  {
-    title: "Infraestrutura & Cloud",
-    description: "Ambientes de execução, entrega contínua e serviços em nuvem.",
-    items: ["Linux", "Docker", "CI/CD", "AWS"],
-    icon: "cloud",
-  },
-] as const;

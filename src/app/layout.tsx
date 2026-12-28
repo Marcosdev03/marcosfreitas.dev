@@ -3,9 +3,7 @@ import type { ReactNode } from "react";
 import "@fontsource-variable/inter";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import "./globals.css";
-import { Providers } from "@/components/providers";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/sections";
+import { ThemeProvider } from "next-themes";
 import { profile } from "@/data/profile";
 
 export const metadata: Metadata = {
@@ -27,12 +25,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body id="topo">
-        <Providers>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-          <Header />
           {children}
-          <Footer />
-        </Providers>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -6,15 +6,17 @@ export const navigation = [
   { label: "Contato", href: "/contato" },
 ] as const;
 
+export type NavigationPath = "/" | (typeof navigation)[number]["href"];
+
 export const content = {
-  hero: { projects: "Ver Projetos", github: "GitHub" },
+  hero: { projects: "Ver Projetos", cv: "Baixar CV", github: "GitHub" },
   projects: {
     index: "01 / PROJETOS",
     title: "Projetos em destaque",
     caption: "Produtos e aplicações com foco em problemas reais.",
   },
-  stack: { index: "02 / STACK", title: "Stack & especialidades" },
-  experience: { index: "03 / EXPERIÊNCIA", title: "Experiência & trajetória", education: "Formação", certifications: "Certificações" },
+  stack: { index: "03 / STACK", title: "Stack & especialidades" },
+  experience: { index: "02 / EXPERIÊNCIA", title: "Experiência & trajetória", education: "Formação", certifications: "Certificações" },
   contact: {
     index: "04 / CONTATO",
     title: "Vamos conversar?",

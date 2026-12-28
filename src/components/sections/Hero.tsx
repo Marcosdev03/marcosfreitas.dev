@@ -1,12 +1,12 @@
-import { ArrowRight, Github, Mail } from "lucide-react";
 import Link from "next/link";
-import { Monogram } from "./brand";
+import { Download, Github, ArrowRight } from "lucide-react";
+import { Monogram } from "../layout/Brand";
 import { profile } from "@/data/profile";
 import { content } from "@/data/content";
 
 export function Hero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero bg-dot-grid" aria-labelledby="hero-title">
       <div className="shell hero-inner">
         <div className="hero-copy">
           <p className="status-pill"><span className="status-dot" />{profile.status}</p>
@@ -14,8 +14,8 @@ export function Hero() {
           <p className="hero-intro">{profile.introduction}</p>
           <div className="hero-actions">
             <Link className="button primary" href="/projetos">{content.hero.projects} <ArrowRight size={18} strokeWidth={1.5} /></Link>
+            <a className="button secondary" href={profile.cvUrl} download><Download size={17} strokeWidth={1.5} /> {content.hero.cv}</a>
             <a className="button secondary" href={profile.github} target="_blank" rel="noreferrer"><Github size={17} strokeWidth={1.5} /> {content.hero.github}</a>
-            <Link className="button secondary" href="/contato"><Mail size={17} strokeWidth={1.5} /> Contato</Link>
           </div>
         </div>
         <div className="hero-identity" aria-hidden="true">

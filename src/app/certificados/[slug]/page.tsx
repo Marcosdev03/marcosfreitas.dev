@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { certifications, formatCredentialDate, kindLabels } from "@/data/certifications";
 import dimensions from "@/data/certificate-images.json";
+import { PageShell } from "@/components/layout/PageShell";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,7 +26,7 @@ export default async function CertificatePage({ params }: Props) {
   if (!item) notFound();
   const size = dimensions[slug as keyof typeof dimensions];
   return (
-    <main id="conteudo" className="shell detail-page certificate-detail">
+    <PageShell current="/certificados"><main id="conteudo" className="shell detail-page certificate-detail">
       <Link className="back-link" href="/certificados"><ArrowLeft size={16} strokeWidth={1.5} /> Todos os certificados</Link>
       <p className="section-index">{kindLabels[item.kind].toUpperCase()}</p>
       <h1>{item.title}</h1>
@@ -46,6 +47,6 @@ export default async function CertificatePage({ params }: Props) {
           <a className="inline-link" href={item.image} target="_blank" rel="noreferrer">Abrir comprovante <ArrowUpRight size={15} strokeWidth={1.5} /></a>
         </aside>
       </div>
-    </main>
+    </main></PageShell>
   );
 }

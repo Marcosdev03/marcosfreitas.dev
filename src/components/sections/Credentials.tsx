@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Award, BookOpen } from "lucide-react";
 import { certifications, certificateCategories, formatCredentialDate, kindLabels, type Certification } from "@/data/certifications";
 
-export function CredentialSpotlight({ level = 3 }: { level?: 2 | 3 | 4 }) {
+export function CredentialSpotlight({ level = 3, title }: { level?: 2 | 3 | 4; title?: string }) {
   const Title = `h${level}` as "h2" | "h3" | "h4";
   const credential = certifications.find((item) => item.slug === "aws-cloud-practitioner")!;
   return (
@@ -10,7 +10,7 @@ export function CredentialSpotlight({ level = 3 }: { level?: 2 | 3 | 4 }) {
       <span className="award-icon"><Award size={26} strokeWidth={1.5} /></span>
       <div className="spotlight-copy">
         <span className="section-index">CERTIFICAÇÃO PROFISSIONAL</span>
-        <Title>{credential.title}</Title>
+        <Title>{title ?? credential.title}</Title>
         <p>{credential.issuer} · {formatCredentialDate(credential.issued)}{credential.expires && ` · Válida até ${formatCredentialDate(credential.expires)}`}</p>
       </div>
       <ArrowUpRight size={19} strokeWidth={1.5} className="spotlight-arrow" aria-hidden="true" />

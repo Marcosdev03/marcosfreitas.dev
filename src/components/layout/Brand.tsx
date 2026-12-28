@@ -10,9 +10,9 @@ export function Monogram({ className = "" }: { className?: string }) {
   );
 }
 
-export function Brand({ onNavigate }: { onNavigate?: () => void }) {
+export function Brand() {
   return (
-    <Link className="brand" href="/" aria-label="Marcos Freitas Dev, início" onClick={onNavigate}>
+    <Link className="brand" href="/" aria-label="Marcos Freitas Dev, início">
       <Monogram className="brand-mark" />
       <span>{profile.name} <b>Dev</b></span>
     </Link>
